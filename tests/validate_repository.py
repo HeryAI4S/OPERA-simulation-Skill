@@ -21,8 +21,12 @@ REQUIRED_FILES = {
     "scripts/field_quality.py",
     "assets/field-quality/post.comi.in",
     "references/scan-magnet-dct-workflow.md",
+    "scripts/audit_material_loss.py",
     "references/documentation-map.md",
     "references/transient-losses.md",
+    "references/native-loss-and-symmetry-audit.md",
+    "references/integrated-harmonic-diagnostics.md",
+    "references/project-derived-lessons.md",
 }
 
 FORBIDDEN_SUFFIXES = {

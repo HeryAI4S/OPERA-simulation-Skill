@@ -27,3 +27,6 @@ jobs:
           python scripts/run_cases.py --help
           python scripts/field_quality.py prepare --help
           python scripts/field_quality.py evaluate --help
+          python scripts/init_project.py --help
+          python scripts/extract_solver_loss.py --help
+          python scripts/audit_material_loss.py --help

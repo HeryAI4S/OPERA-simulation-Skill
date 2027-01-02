@@ -163,3 +163,65 @@ When no rerun is authorized, use existing raw data, prepare changes or perform
 geometry-only work as requested. Mark linear sensitivity screens and new
 geometry candidates as unevaluated. A new `.cond` must not inherit a previous
 case's field values, saturation margin or accepted status.
+
+
+## 双向扫描磁铁交付复核 / Bidirectional scanner handoff
+
+### Geometry and excitation
+
+- Keep the winding layer order, per-pole turns, strand count, current per physical
+  strand, conductor envelope, clear bore and yoke dimensions in the case manifest.
+  For an equivalent BR20 source, preserve signed total ampere-turns without applying
+  the strand multiplier twice. An equivalent solid source does not resolve water
+  holes or the physical strand current-density distribution.
+- For a cylindrical air domain with a longitudinal half model, verify the
+  boundary condition and vector parity for both excitations. Only use additional
+  symmetry when geometry, materials and the enabled source configuration share it.
+  Check against a full-model sample or known-good native output when changing symmetry.
+- Give X-only, Y-only and simultaneous excitation separate case IDs and record the
+  actual signed currents and component map. With a nonlinear yoke, simultaneous
+  excitation requires its own solution. Retain signed center fields in CSV and
+  show magnitudes alongside the acceptance thresholds.
+- Keep the signed transverse line profile for plotting and the sampled disk
+  maximum for acceptance. A line can miss the worst point on a disk. Check
+  integration tails, sampling sensitivity and mesh sensitivity separately.
+
+### One cooling route per layer and pole
+
+- Define **L** as the sum of the wetted conductor lengths of all strands in
+  series within one layer and one pole. Each pole gets its own row. Leave
+  fittings, manifolds and valves outside this conductor length and calculate
+  their losses separately. Electrical and hydraulic series/parallel connections
+  must be recorded independently. Compute copper loss over the physical strands
+  that heat the route using their actual currents and resistances.
+- At a prescribed coolant rise, calculate the required flow in SI units using
+  `Q = P/(rho*cp*delta_T)`. Compute conductor Darcy loss, fitting losses
+  `K*rho*v^2/2` with reference velocity stated, and the supply/return manifold
+  path losses. Use local segment flows for resolved manifolds. State explicitly
+  when total flow is used throughout as a screening assumption.
+- At the required flow, subtract conductor, fittings and manifold losses from
+  the shared supply-to-return differential. If the remainder is zero or negative,
+  flag the branch as having no valve headroom and report its valve-free pressure
+  requirement. Do not fill in a valve setting for that row. With positive
+  remainder, estimate the effective water-valve coefficient with
+  `Kv = Q_m3_per_h * sqrt(SG / delta_p_bar)`. It is a target at the operating
+  opening, distinct from a manufacturer's full-open Kvs. Check actual valve
+  curves and branch flow during commissioning. Keep kgf/cm² and bar conversions
+  explicit (1 kgf/cm² = 0.980665 bar).
+- A supplied temperature rise is a branch design input. A separate maximum
+  temperature rise is a limit. If inputs change, recompute flow, losses and
+  valve feasibility. Report an infeasible design point even when all specified
+  rises are below the global limit. Use a common pressure measurement boundary
+  for all paths and count shared manifold losses once along each path.
+
+### Delivery
+
+Deliver the solved OP3 and required companions, the modelling/mesh COMI,
+the Post COMI and raw CSV, the workbook, and the report as one case revision.
+Confirm relocated COMIs reference the delivered inputs and outputs, and test
+reopening or record the original solver/Post evidence. Put mechanical dimensions
+and assembled-length status, excitation and field acceptance, and per-pole cooling
+calculations in distinct report sections. Keep the workbook and report on the same
+revision and label specified values, calculated results and commissioning checks.
+Use a sanitized workflow summary for public skill updates. Keep private project
+models, raw results and machine paths in the local delivery.

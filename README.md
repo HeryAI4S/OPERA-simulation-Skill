@@ -9,6 +9,8 @@ A reusable Agent Skill for planning, scripting, automating, post-processing, and
 
 ## Capabilities
 
+- Use the [scan-magnet workflow](references/scan-magnet-dct-workflow.md) to hand off bidirectional OPERA cases, audit line and disk field quality, and check per-pole cooling against the shared pressure differential.
+
 - Select appropriate OPERA-2d/3d solvers and modelling representations.
 - Design version-aware COMI and `operafea` automation.
 - Build accelerator-magnet geometry, conductor, material, mesh, and analysis workflows.
